@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M30 Concrete Mix Design — IS 10262:2019</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1117;
+    --bg2: #161820;
+    --bg3: #1d1f2b;
+    --bg4: #242638;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8e9f0;
+    --text2: #9499b0;
+    --text3: #5c6080;
+    --accent: #4f8ef7;
+    --accent2: #2563d4;
+    --accent-glow: rgba(79,142,247,0.15);
+    --cement: #a89060;
+    --water: #4f8ef7;
+    --fa: #50c878;
+    --ca: #d4894a;
+    --admix: #c47;
+    --gold: #e8b84b;
+    --green: #50c878;
+    --red: #f05;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,17,23,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-badge {
+    background: var(--accent2);
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  nav { display: flex; gap: 4px; }
+  nav a {
+    font-size: 0.78rem;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  nav a:hover { color: var(--text); background: var(--bg4); }
+  nav a.active { color: var(--accent); background: var(--accent-glow); }
+
+  /* ---- HERO ---- */
+  .hero {
+    padding: 5rem 2rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse at center, rgba(79,142,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: var(--accent-glow);
+    border: 1px solid rgba(79,142,247,0.25);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.06em;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text2);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat { border-left: 2px solid var(--border2); padding-left: 1rem; }
+  .hero-stat-val { font-family: 'DM Mono', monospace; font-size: 1.4rem; color: var(--text); font-weight: 500; }
+  .hero-stat-label { font-size: 0.72rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+  /* ---- SECTIONS ---- */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 2rem 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--text);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ---- CONCEPT GRID ---- */
+  .concept-intro {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .concept-intro p { font-size: 0.92rem; color: var(--text2); line-height: 1.8; margin-bottom: 0.75rem; }
+  .concept-intro p:last-child { margin-bottom: 0; }
+  .concept-intro strong { color: var(--accent); font-weight: 600; }
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .concept-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .concept-card:hover { border-color: var(--border2); }
+  .concept-card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .concept-card-title { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+  .concept-card-text { font-size: 0.78rem; color: var(--text2); line-height: 1.6; }
+
+  /* ---- INPUTS ---- */
+  .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .input-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem;
+    transition: border-color 0.2s;
+  }
+  .input-card:hover { border-color: var(--border2); }
+  .input-label { font-size: 0.68rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+  .input-val-row { display: flex; align-items: baseline; gap: 4px; margin-bottom: 0.5rem; }
+  .input-val { font-family: 'DM Mono', monospace; font-size: 1.3rem; font-weight: 500; color: var(--text); }
+  .input-unit { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--text3); }
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 3px;
+    background: var(--bg4);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.3); }
+  select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.82rem;
+    font-family: 'Instrument Sans', sans-serif;
+    outline: none;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  select option { background: var(--bg3); color: var(--text); }
+
+  /* ---- STEP FLOW ---- */
+  .steps-col { display: flex; flex-direction: column; gap: 8px; }
+  .step {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .step:hover { border-color: var(--border2); }
+  .step.active { border-color: var(--accent); background: rgba(79,142,247,0.05); }
+  .step-badge {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    margin-top: 1px;
+  }
+  .step.active .step-badge { background: var(--accent2); border-color: var(--accent); color: #fff; }
+  .step-body { flex: 1; min-width: 0; }
+  .step-title { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .step-formula { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--text3); margin-bottom: 6px; }
+  .step-result { font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--accent); font-weight: 500; }
+  .step-detail {
+    font-size: 0.8rem;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: none;
+  }
+  .step.active .step-detail { display: block; }
+
+  /* ---- RESULTS ---- */
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  @media (max-width: 600px) { .results-grid { grid-template-columns: repeat(2, 1fr); } }
+  .result-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem;
+    text-align: center;
+  }
+  .result-val { font-family: 'DM Mono', monospace; font-size: 1.5rem; font-weight: 500; color: var(--text); }
+  .result-label { font-size: 0.7rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 4px; }
+  .result-sub { font-size: 0.68rem; color: var(--text3); margin-top: 2px; }
+  .result-card.accent { border-color: rgba(79,142,247,0.3); background: rgba(79,142,247,0.06); }
+  .result-card.accent .result-val { color: var(--accent); }
+
+  /* ---- MIX BAR ---- */
+  .mix-bar-container {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .mix-bar-title { font-size: 0.72rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .mix-track {
+    display: flex;
+    height: 36px;
+    border-radius: 6px;
+    overflow: hidden;
+    gap: 2px;
+    margin-bottom: 1rem;
+  }
+  .mix-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    transition: flex 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .mix-legend { display: flex; gap: 16px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text2); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* ---- VOLUME BARS ---- */
+  .vol-section { margin-bottom: 1.5rem; }
+  .vol-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .vol-name { font-size: 0.78rem; color: var(--text2); width: 140px; flex-shrink: 0; }
+  .vol-track { flex: 1; height: 6px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+  .vol-fill { height: 100%; border-radius: 3px; transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .vol-num { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--text); width: 65px; text-align: right; flex-shrink: 0; }
+
+  /* ---- CHECKS ---- */
+  .checks-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+  .check-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .check-pass { background: rgba(80,200,120,0.15); color: var(--green); border: 1px solid rgba(80,200,120,0.3); }
+  .check-fail { background: rgba(255,0,85,0.12); color: var(--red); border: 1px solid rgba(255,0,85,0.3); }
+  .check-text { font-size: 0.85rem; color: var(--text); font-weight: 500; margin-bottom: 2px; }
+  .check-detail { font-size: 0.78rem; color: var(--text2); line-height: 1.6; }
+
+  /* ---- EXAM NOTES ---- */
+  .exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .exam-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .exam-card:hover { border-color: var(--border2); }
+  .exam-q { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; line-height: 1.4; }
+  .exam-a { font-size: 0.78rem; color: var(--text2); line-height: 1.7; }
+  .exam-a .hl { color: var(--accent); font-family: 'DM Mono', monospace; font-size: 0.75rem; }
+
+  /* ---- FORMULA REF ---- */
+  .formula-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+  .formula-table th {
+    text-align: left;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .formula-table td {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .formula-table tr:last-child td { border-bottom: none; }
+  .formula-table td:first-child { color: var(--text); font-weight: 500; }
+  .formula-table td:nth-child(2) { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); }
+  .formula-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ---- TABS (SECTIONS NAV) ---- */
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1.5rem;
+    background: var(--bg3);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    width: fit-content;
+  }
+  .tab-btn {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    color: var(--text2);
+    background: transparent;
+    transition: all 0.15s;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--bg4); }
+  .tab-btn.active { color: var(--text); background: var(--bg4); border: 1px solid var(--border2); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text3);
+    line-height: 1.7;
+  }
+  footer strong { color: var(--text2); }
+
+  /* ---- DIVIDER ---- */
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* ---- BADGE ---- */
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border2);
+    color: var(--text3);
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+
+  /* ---- ALERT ---- */
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(232,184,75,0.08);
+    border: 1px solid rgba(232,184,75,0.2);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    font-size: 0.82rem;
+    color: #e8b84b;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 0 1rem; }
+    .hero { padding: 3rem 1rem 2rem; }
+    .section { padding: 1rem 1rem 2rem; }
+    nav { display: none; }
+    .results-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.5s ease forwards; }
+  .fade-up:nth-child(1) { animation-delay: 0.05s; }
+  .fade-up:nth-child(2) { animation-delay: 0.1s; }
+  .fade-up:nth-child(3) { animation-delay: 0.15s; }
+  .fade-up:nth-child(4) { animation-delay: 0.2s; }
+  .fade-up:nth-child(5) { animation-delay: 0.25s; }
+  .fade-up:nth-child(6) { animation-delay: 0.3s; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span>MixCalc</span>
+    <span class="logo-badge">IS 10262</span>
+  </div>
+  <nav>
+    <a href="#concept" class="active">Concept</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#checks">IS Checks</a>
+    <a href="#exam">Exam Notes</a>
+    <a href="#formulas">Formulas</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Concrete Mix Design · IS 10262:2019 & IS 456:2000</div>
+  <h1>Design an <em>M30</em> concrete mix<br>from first principles.</h1>
+  <p class="hero-desc">An interactive tool for understanding every step of the IS 10262:2019 mix design procedure — from target strength to final mix ratios. Adjust any parameter and watch the design update in real time.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="hs-target">38.25</div>
+      <div class="hero-stat-label">Target strength (N/mm²)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="hs-wc">0.45</div>
+      <div class="hero-stat-label">W/C ratio adopted</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="hs-cement">350.5</div>
+      <div class="hero-stat-label">Cement (kg/m³)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val" id="hs-ratio">1:2.22:3.47</div>
+      <div class="hero-stat-label">C : FA : CA ratio</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== CONCEPT ====================== -->
+<section class="section" id="concept">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title">What is concrete mix design?</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="concept-intro">
+    <p>Concrete mix design is the process of selecting the right proportions of cement, water, fine aggregate, and coarse aggregate — so the resulting mix achieves the <strong>required strength, workability, and durability</strong> at minimum cost.</p>
+    <p>In India, this is governed by two codes: <strong>IS 10262:2019</strong> (mix design procedure using the absolute volume method) and <strong>IS 456:2000</strong> (which sets minimum cement content and maximum w/c ratio based on exposure condition). The two must be satisfied simultaneously — a mix can be strong enough yet still fail IS 456 durability requirements.</p>
+    <p>The <strong>absolute volume method</strong> is the core principle: all ingredients must together occupy exactly <strong>1 m³</strong>. Once cement, water, and admixture volumes are fixed, the remaining volume is distributed between fine and coarse aggregates in a ratio determined by IS 10262 Table 3 (based on aggregate size, FA zone, and w/c ratio).</p>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card fade-up">
+      <div class="concept-card-icon">⚡</div>
+      <div class="concept-card-title">Target mean strength</div>
+      <div class="concept-card-text">Design strength is higher than characteristic strength by 1.65σ — accounting for variability in materials and workmanship. Only 5% of samples should fall below fck.</div>
+    </div>
+    <div class="concept-card fade-up">
+      <div class="concept-card-icon">💧</div>
+      <div class="concept-card-title">Water-cement ratio</div>
+      <div class="concept-card-text">Lower w/c → higher strength and lower permeability (durability). IS 456 caps the maximum w/c for each exposure class. Superplasticisers allow water reduction without sacrificing workability.</div>
+    </div>
+    <div class="concept-card fade-up">
+      <div class="concept-card-icon">🧱</div>
+      <div class="concept-card-title">Workability & slump</div>
+      <div class="concept-card-text">Slump is the practical measure of workability for RCC (25–125 mm). For reinforced concrete with 100 mm slump, IS 10262 Table 2 gives the base water content, adjusted for each 25 mm above 50 mm.</div>
+    </div>
+    <div class="concept-card fade-up">
+      <div class="concept-card-icon">📐</div>
+      <div class="concept-card-title">Absolute volume method</div>
+      <div class="concept-card-text">V_cement + V_water + V_admixture + V_FA + V_CA = 1.000 m³. Each volume = mass / (Sp.Gr × 1000). This ensures no air voids are assumed and the mix physically fits in 1 m³.</div>
+    </div>
+    <div class="concept-card fade-up">
+      <div class="concept-card-icon">🛡️</div>
+      <div class="concept-card-title">Exposure & durability</div>
+      <div class="concept-card-text">IS 456 Table 5 defines five exposure classes. Severe exposure (e.g. coastal, de-icing salts) mandates cement ≥ 320 kg/m³ and w/c ≤ 0.45. These gates must be checked after proportioning.</div>
+    </div>
+    <div class="concept-card fade-up">
+      <div class="concept-card-icon">🔬</div>
+      <div class="concept-card-title">Chemical admixtures</div>
+      <div class="concept-card-text">Superplasticisers (IS 9103) can reduce water demand by 20–30% at constant workability. This lowers w/c, increases strength, and improves impermeability — without increasing cement content.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== CALCULATOR ====================== -->
+<section class="section" id="calculator">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title">Interactive calculator</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="alert">⚠ Base assumptions: 20 mm angular coarse aggregate, Zone 1 fine aggregate, Sp.Gr. cement 3.15, CA/FA 2.74, Admixture Sp.Gr. 1.145.</div>
+
+  <div class="inputs-grid">
+    <div class="input-card">
+      <div class="input-label">Grade (fck)</div>
+      <div class="input-val-row"><span class="input-val" id="v-fck">30</span><span class="input-unit">N/mm²</span></div>
+      <input type="range" id="fck" min="20" max="60" step="5" value="30" oninput="recalc()">
+    </div>
+    <div class="input-card">
+      <div class="input-label">Standard deviation (S)</div>
+      <div class="input-val-row"><span class="input-val" id="v-sd">5.0</span><span class="input-unit">N/mm²</span></div>
+      <input type="range" id="sd" min="3" max="7" step="0.5" value="5" oninput="recalc()">
+    </div>
+    <div class="input-card">
+      <div class="input-label">Target slump</div>
+      <div class="input-val-row"><span class="input-val" id="v-slump">100</span><span class="input-unit">mm</span></div>
+      <input type="range" id="slump" min="25" max="125" step="25" value="100" oninput="recalc()">
+    </div>
+    <div class="input-card">
+      <div class="input-label">Admixture dose</div>
+      <div class="input-val-row"><span class="input-val" id="v-dose">1.0</span><span class="input-unit">% by wt cement</span></div>
+      <input type="range" id="dose" min="0.5" max="2" step="0.1" value="1" oninput="recalc()">
+    </div>
+    <div class="input-card">
+      <div class="input-label">Exposure condition</div>
+      <select id="expo" onchange="recalc()">
+        <option value="moderate">Moderate — w/c ≤ 0.60, min 300 kg</option>
+        <option value="severe" selected>Severe — w/c ≤ 0.45, min 320 kg</option>
+        <option value="very_severe">Very severe — w/c ≤ 0.40, min 340 kg</option>
+      </select>
+    </div>
+    <div class="input-card">
+      <div class="input-label">Water reduction (admixture)</div>
+      <select id="admixred" onchange="recalc()">
+        <option value="0.20" selected>20% — superplasticiser</option>
+        <option value="0.10">10% — plasticiser</option>
+        <option value="0">0% — none</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Step flow -->
+  <div style="margin-bottom: 0.75rem; font-size: 0.68rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em;">Step-by-step — tap any step to expand</div>
+  <div class="steps-col" id="steps-container"></div>
+
+  <hr>
+
+  <!-- Results -->
+  <div style="margin-bottom: 0.75rem; font-size: 0.68rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em;">Final quantities per 1 m³</div>
+  <div class="results-grid" id="results-grid">
+    <div class="result-card"><div class="result-val" id="r-cement">—</div><div class="result-label">Cement</div><div class="result-sub">kg/m³</div></div>
+    <div class="result-card"><div class="result-val" id="r-water">—</div><div class="result-label">Water</div><div class="result-sub">kg/m³</div></div>
+    <div class="result-card"><div class="result-val" id="r-fa">—</div><div class="result-label">Fine aggregate</div><div class="result-sub">kg/m³ · Zone 1</div></div>
+    <div class="result-card"><div class="result-val" id="r-ca">—</div><div class="result-label">Coarse aggregate</div><div class="result-sub">kg/m³ · 20mm angular</div></div>
+    <div class="result-card"><div class="result-val" id="r-admix">—</div><div class="result-label">Admixture</div><div class="result-sub">kg/m³</div></div>
+    <div class="result-card accent"><div class="result-val" id="r-ratio">—</div><div class="result-label">C : FA : CA</div><div class="result-sub">final mix ratio</div></div>
+  </div>
+
+  <!-- Mix bar -->
+  <div class="mix-bar-container">
+    <div class="mix-bar-title">Proportional composition by mass</div>
+    <div class="mix-track" id="mix-track"></div>
+    <div class="mix-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--cement)"></div>Cement</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--water)"></div>Water</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--fa)"></div>Fine agg.</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--ca)"></div>Coarse agg.</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--admix)"></div>Admixture</div>
+    </div>
+  </div>
+
+  <!-- Volume bars -->
+  <div style="margin-bottom: 0.75rem; font-size: 0.68rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em;">Volume breakdown (litres per m³)</div>
+  <div class="vol-section" id="vol-section"></div>
+</section>
+
+<!-- ====================== CHECKS ====================== -->
+<section class="section" id="checks">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title">IS 456:2000 compliance checks</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="checks-list" id="checks-list"></div>
+  <div class="concept-intro">
+    <p><strong>Why IS 456 governs durability, not just strength:</strong> IS 456 mandates minimum cement content and maximum w/c ratio based on exposure conditions — not on design strength alone. A mix can achieve M30 strength with w/c = 0.55 but still fail durability requirements for severe exposure. The code forces cement ≥ 320 kg/m³ and w/c ≤ 0.45 to ensure impermeability and long service life.</p>
+    <p><strong>IS 10262 vs IS 456:</strong> IS 10262:2019 handles the proportioning procedure (how to calculate quantities). IS 456:2000 sets the durability gate (minimum/maximum limits that must be respected). Both codes must be satisfied simultaneously.</p>
+  </div>
+</section>
+
+<!-- ====================== EXAM ====================== -->
+<section class="section" id="exam">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title">Exam notes</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="exam-grid">
+    <div class="exam-card">
+      <div class="exam-q">Why is the target mean strength higher than fck?</div>
+      <div class="exam-a">Concrete is a variable material — site conditions, batching accuracy, and curing all introduce scatter. IS 10262 uses <span class="hl">f'ck = fck + 1.65 × S</span> so that statistically only 5% of samples fall below the characteristic strength (one-tailed, 95% confidence). With S = 5, this adds 8.25 N/mm² of margin — hence M30 targets 38.25 N/mm².</div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-q">How does a superplasticiser allow water reduction?</div>
+      <div class="exam-a">Superplasticisers (IS 9103 Type F/G) adsorb onto cement particles and impart electrostatic repulsion, dispersing clumps and reducing water demand by 20–30% at the same slump. Lower water at the same cement content means lower w/c — directly increasing strength and reducing permeability.</div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-q">What is the absolute volume method?</div>
+      <div class="exam-a">The fundamental constraint: all ingredients must fill exactly 1 m³ with no air assumed. Each volume = <span class="hl">mass / (Sp.Gr × 1000)</span>. After subtracting volumes of cement, water, and admixture from 1.000 m³, the remainder is the aggregate volume, split between CA and FA per IS 10262 Table 3.</div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-q">Why is CA proportion 0.61 for Zone 1 FA at w/c 0.45?</div>
+      <div class="exam-a">IS 10262:2019 Table 3 gives CA volume fraction = 0.60 for 20 mm aggregate + Zone 1 FA at reference w/c = 0.50. For each 0.05 decrease in w/c, CA proportion increases by 0.01 (stiffer mixes can accept more CA). At w/c = 0.45: <span class="hl">0.60 + 0.01 = 0.61</span>. Zone 1 is coarser than Zone 2–4, needing less FA.</div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-q">When does the IS 456 minimum cement content govern?</div>
+      <div class="exam-a">Cement content is first calculated from the adopted w/c ratio alone: C = Water / w/c. If this falls below the IS 456 minimum for the exposure class (e.g. 320 kg/m³ for severe), IS 10262 cl. 4.2 requires adopting the higher minimum — effectively making the actual w/c lower than 0.45.</div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-q">Slump vs. compaction factor vs. Vee-Bee — when to use?</div>
+      <div class="exam-a">Slump (IS 1199) suits medium workability 25–125 mm — most RCC work. Compaction factor suits low-slump stiff mixes where slump is too small to read. Vee-Bee suits very low workability (VB time 3–25 s) — mass concrete, precast. For 100 mm target slump, the slump test is correct per IS 456 cl. 7.</div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-q">What is the significance of Fine Aggregate Zone?</div>
+      <div class="exam-a">IS 383 classifies FA into Zones I–IV by particle size distribution. Zone I is coarsest, Zone IV finest. Coarser FA (Zone I) has less specific surface — needs less cement paste to coat particles. IS 10262 Table 3 uses Zone II as reference; Zone I gets higher CA fraction, Zone III–IV need more FA.</div>
+    </div>
+    <div class="exam-card">
+      <div class="exam-q">Why is maximum cement content limited to 450 kg/m³?</div>
+      <div class="exam-a">High cement content increases heat of hydration — causing thermal gradients and cracking in large pours. Excess cement also increases shrinkage. IS 456 cl. 8.2.4.2 caps cement at <span class="hl">450 kg/m³</span> unless special measures (cooling, supplementary cementing materials) are adopted.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FORMULAS ====================== -->
+<section class="section" id="formulas">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title">Formula reference</div>
+    <div class="section-line"></div>
+  </div>
+  <table class="formula-table">
+    <thead>
+      <tr>
+        <th>Parameter</th>
+        <th>Formula</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Target mean strength</td>
+        <td>f'ck = fck + 1.65 × S</td>
+        <td>IS 10262 cl. 3.2. S = standard deviation from previous data or Table 1 of IS 10262.</td>
+      </tr>
+      <tr>
+        <td>Base water content</td>
+        <td>W₀ = 186 kg/m³</td>
+        <td>IS 10262 Table 2 for 20 mm angular aggregate at 50 mm slump. Adjust +3% per 25 mm over 50 mm.</td>
+      </tr>
+      <tr>
+        <td>Admixture reduction</td>
+        <td>W = W₀ × (1 − R)</td>
+        <td>R = reduction factor. 0.20 for superplasticiser (IS 9103), 0.10 for plasticiser.</td>
+      </tr>
+      <tr>
+        <td>Cement content</td>
+        <td>C = W / (w/c)</td>
+        <td>If C &lt; min. from IS 456 Table 5, adopt the IS 456 minimum.</td>
+      </tr>
+      <tr>
+        <td>Volume of cement</td>
+        <td>V_c = C / (3.15 × 1000)</td>
+        <td>3.15 = specific gravity of OPC. Divide mass by (Sp.Gr × 1000) to get volume in m³.</td>
+      </tr>
+      <tr>
+        <td>Total aggregate volume</td>
+        <td>V_agg = 1 − V_c − V_w − V_adm</td>
+        <td>Absolute volume method. All volumes sum to 1.000 m³.</td>
+      </tr>
+      <tr>
+        <td>Coarse aggregate volume</td>
+        <td>V_CA = V_agg × f_CA</td>
+        <td>f_CA from IS 10262 Table 3. 0.61 for 20 mm, Zone I FA, w/c = 0.45.</td>
+      </tr>
+      <tr>
+        <td>Mass of CA / FA</td>
+        <td>M = V × Sp.Gr × 1000</td>
+        <td>Sp.Gr = 2.74 for both CA and FA in this problem. Multiply volume by Sp.Gr × 1000 to get kg.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <strong>MixCalc — M30 Concrete Mix Design</strong><br>
+  Based on IS 10262:2019 (Concrete Mix Proportioning Guidelines) &amp; IS 456:2000 (Plain and Reinforced Concrete — Code of Practice)<br>
+  For academic and study purposes. Always verify with licensed structural engineer for construction use.
+</footer>
+
+<script>
+  const expoData = {
+    moderate:    { wc: 0.60, minC: 300, label: 'Moderate' },
+    severe:      { wc: 0.45, minC: 320, label: 'Severe' },
+    very_severe: { wc: 0.40, minC: 340, label: 'Very severe' }
+  };
+
+  let activeStep = 0;
+
+  function fmt(n, d=2) { return (+n).toFixed(d); }
+
+  function recalc() {
+    const fck = +document.getElementById('fck').value;
+    const sd = +document.getElementById('sd').value;
+    const slump = +document.getElementById('slump').value;
+    const dose = +document.getElementById('dose').value;
+    const expo = document.getElementById('expo').value;
+    const admixRed = +document.getElementById('admixred').value;
+
+    document.getElementById('v-fck').textContent = fck;
+    document.getElementById('v-sd').textContent = sd.toFixed(1);
+    document.getElementById('v-slump').textContent = slump;
+    document.getElementById('v-dose').textContent = dose.toFixed(1);
+
+    const { wc, minC, label } = expoData[expo];
+    const target = fck + 1.65 * sd;
+    const baseWater = 186;
+    const stepsOver50 = Math.max(0, Math.round((slump - 50) / 25));
+    const slumpAdj = stepsOver50 * 0.03 * baseWater;
+    const waterBefore = baseWater + slumpAdj;
+    const finalWater = waterBefore * (1 - admixRed);
+    const cementCalc = finalWater / wc;
+    const finalCement = Math.max(cementCalc, minC);
+    const spGrC = 3.15, spGrCA = 2.74, spGrFA = 2.74, spGrAdmix = 1.145;
+    const admixMass = (dose / 100) * finalCement;
+    const volCement = finalCement / (spGrC * 1000);
+    const volWater = finalWater / 1000;
+    const volAdmix = admixMass / (spGrAdmix * 1000);
+    const volTotalAgg = 1.0 - volCement - volWater - volAdmix;
+    const fCA = 0.61, fFA = 0.39;
+    const massCA = volTotalAgg * fCA * spGrCA * 1000;
+    const massFA = volTotalAgg * fFA * spGrFA * 1000;
+
+    // Hero stats
+    document.getElementById('hs-target').textContent = fmt(target, 2);
+    document.getElementById('hs-wc').textContent = fmt(wc, 2);
+    document.getElementById('hs-cement').textContent = fmt(finalCement, 1);
+    document.getElementById('hs-ratio').textContent = '1:' + fmt(massFA/finalCement, 2) + ':' + fmt(massCA/finalCement, 2);
+
+    // Results
+    document.getElementById('r-cement').textContent = fmt(finalCement, 1);
+    document.getElementById('r-water').textContent = fmt(finalWater, 1);
+    document.getElementById('r-fa').textContent = fmt(massFA, 1);
+    document.getElementById('r-ca').textContent = fmt(massCA, 1);
+    document.getElementById('r-admix').textContent = fmt(admixMass, 2);
+    document.getElementById('r-ratio').textContent = '1 : ' + fmt(massFA/finalCement, 2) + ' : ' + fmt(massCA/finalCement, 2);
+
+    // Steps
+    const stepData = [
+      {
+        title: 'Target mean strength',
+        formula: "f'ck = fck + 1.65 × S",
+        result: fmt(target, 2) + ' N/mm²',
+        detail: `fck = ${fck} N/mm² (M${fck} grade). S = ${sd} N/mm² standard deviation. The factor 1.65 corresponds to 5% probability of failure (95% confidence, one-tailed normal distribution). Target = ${fck} + 1.65 × ${sd} = <strong style="color:var(--accent)">${fmt(target,2)} N/mm²</strong>.`
+      },
+      {
+        title: 'Water content — base + slump adjustment',
+        formula: `W₀ = 186 kg → +3% per 25 mm over 50 mm`,
+        result: fmt(waterBefore, 2) + ' kg/m³',
+        detail: `IS 10262 Table 2: base water = 186 kg/m³ for 20 mm angular aggregate at 50 mm slump. Your slump = ${slump} mm. Steps of 25 mm above 50 mm = ${stepsOver50}. Adjustment = ${stepsOver50} × 3% × 186 = +${fmt(slumpAdj, 1)} kg. Water before admixture = <strong style="color:var(--accent)">${fmt(waterBefore, 2)} kg/m³</strong>.`
+      },
+      {
+        title: 'Admixture water reduction',
+        formula: `W_final = ${fmt(waterBefore,1)} × (1 − ${(admixRed*100).toFixed(0)}%)`,
+        result: fmt(finalWater, 2) + ' kg/m³',
+        detail: `Superplasticiser disperses cement particles electrostatically, reducing water demand. Reduction = ${(admixRed*100).toFixed(0)}% (IS 9103). Final water = ${fmt(waterBefore,2)} × ${(1-admixRed).toFixed(2)} = <strong style="color:var(--accent)">${fmt(finalWater,2)} kg/m³</strong>.`
+      },
+      {
+        title: 'W/C ratio & cement content',
+        formula: `w/c = ${wc} (IS 456, ${label}) → C = W / (w/c)`,
+        result: fmt(finalCement, 1) + ' kg/m³',
+        detail: `Max w/c for ${label} exposure = ${wc} (IS 456 Table 5). Calculated cement = ${fmt(finalWater,2)} / ${wc} = ${fmt(cementCalc,1)} kg/m³. IS 456 minimum for ${label} = ${minC} kg/m³. Adopted = max(${fmt(cementCalc,1)}, ${minC}) = <strong style="color:var(--accent)">${fmt(finalCement,1)} kg/m³</strong>.`
+      },
+      {
+        title: 'Aggregate volume — absolute method',
+        formula: `V_agg = 1 − V_cement − V_water − V_admix`,
+        result: fmt(volTotalAgg, 4) + ' m³',
+        detail: `V_cement = ${fmt(volCement,4)} m³ | V_water = ${fmt(volWater,4)} m³ | V_admix = ${fmt(volAdmix,5)} m³. Total aggregate volume = 1.000 − ${fmt(volCement,4)} − ${fmt(volWater,4)} − ${fmt(volAdmix,5)} = <strong style="color:var(--accent)">${fmt(volTotalAgg,4)} m³</strong>. CA fraction = 0.61 per IS 10262 Table 3 (20mm, Zone I, w/c = ${wc}).`
+      },
+      {
+        title: 'Fine & coarse aggregate masses',
+        formula: `M = V_agg × fraction × Sp.Gr × 1000`,
+        result: `FA ${fmt(massFA,1)} | CA ${fmt(massCA,1)} kg`,
+        detail: `FA = ${fmt(volTotalAgg,4)} × 0.39 × 2740 = <strong style="color:var(--green)">${fmt(massFA,1)} kg/m³</strong>. CA = ${fmt(volTotalAgg,4)} × 0.61 × 2740 = <strong style="color:var(--ca)">${fmt(massCA,1)} kg/m³</strong>. Mix ratio = 1 : ${fmt(massFA/finalCement,2)} : ${fmt(massCA/finalCement,2)}.`
+      }
+    ];
+
+    const container = document.getElementById('steps-container');
+    container.innerHTML = '';
+    stepData.forEach((s, i) => {
+      const div = document.createElement('div');
+      div.className = 'step' + (i === activeStep ? ' active' : '');
+      div.innerHTML = `<div class="step-badge">0${i+1}</div>
+        <div class="step-body">
+          <div class="step-title">${s.title}</div>
+          <div class="step-formula">${s.formula}</div>
+          <div class="step-result">${s.result}</div>
+          <div class="step-detail">${s.detail}</div>
+        </div>`;
+      div.onclick = () => { activeStep = i; recalc(); };
+      container.appendChild(div);
+    });
+
+    // Mix bar
+    const total = finalCement + finalWater + massFA + massCA + admixMass;
+    const segs = [
+      { color: 'var(--cement)', pct: finalCement / total * 100, label: 'C' },
+      { color: 'var(--water)', pct: finalWater / total * 100, label: 'W' },
+      { color: 'var(--fa)', pct: massFA / total * 100, label: 'FA' },
+      { color: 'var(--ca)', pct: massCA / total * 100, label: 'CA' },
+      { color: 'var(--admix)', pct: admixMass / total * 100, label: 'Adm' }
+    ];
+    document.getElementById('mix-track').innerHTML = segs.map(s =>
+      `<div class="mix-seg" style="flex:${s.pct.toFixed(2)};background:${s.color};color:rgba(255,255,255,0.85)">${s.pct > 5 ? s.label : ''}</div>`
+    ).join('');
+
+    // Volume bars
+    const volItems = [
+      { name: 'Cement', v: volCement, color: 'var(--cement)' },
+      { name: 'Water', v: volWater, color: 'var(--water)' },
+      { name: 'Fine aggregate', v: volTotalAgg * fFA, color: 'var(--fa)' },
+      { name: 'Coarse aggregate', v: volTotalAgg * fCA, color: 'var(--ca)' },
+      { name: 'Admixture', v: volAdmix, color: 'var(--admix)' }
+    ];
+    document.getElementById('vol-section').innerHTML = volItems.map(item =>
+      `<div class="vol-row">
+        <div class="vol-name">${item.name}</div>
+        <div class="vol-track"><div class="vol-fill" style="width:${(item.v*100).toFixed(2)}%;background:${item.color}"></div></div>
+        <div class="vol-num">${(item.v*1000).toFixed(1)} L</div>
+      </div>`
+    ).join('');
+
+    // Checks
+    const checks = [
+      {
+        pass: wc <= expoData[expo].wc,
+        label: 'W/C ratio ≤ IS 456 maximum',
+        detail: `Adopted w/c = ${wc}. IS 456 Table 5 maximum for ${label} exposure = ${expoData[expo].wc}. Result: ${wc <= expoData[expo].wc ? 'SATISFIES' : 'VIOLATES'} requirement.`
+      },
+      {
+        pass: finalCement >= minC,
+        label: 'Cement content ≥ IS 456 minimum',
+        detail: `Adopted cement = ${fmt(finalCement,1)} kg/m³. IS 456 minimum for ${label} exposure = ${minC} kg/m³. Result: ${finalCement >= minC ? 'SATISFIES' : 'VIOLATES'} requirement.`
+      },
+      {
+        pass: finalCement <= 450,
+        label: 'Cement content ≤ 450 kg/m³ (IS 456 cl. 8.2.4.2)',
+        detail: `Adopted cement = ${fmt(finalCement,1)} kg/m³. Maximum permitted = 450 kg/m³ (to control heat of hydration and shrinkage). Result: ${finalCement <= 450 ? 'SATISFIES' : 'VIOLATES'} requirement.`
+      },
+      {
+        pass: slump <= 125,
+        label: 'Slump within reliable test range',
+        detail: `Target slump = ${slump} mm. Slump test (IS 1199) is reliable between 25–125 mm. ${slump <= 125 ? 'Within range — slump test applicable.' : 'Exceeds 125 mm — consider flow table test (IS 9103).'}`
+      },
+      {
+        pass: target > fck,
+        label: 'Target strength > Characteristic strength',
+        detail: `Target = ${fmt(target,2)} N/mm², fck = ${fck} N/mm². The statistical margin (1.65×S = ${fmt(1.65*sd,2)} N/mm²) is positive — design is conservative. Result: SATISFIES.`
+      }
+    ];
+    document.getElementById('checks-list').innerHTML = checks.map(c =>
+      `<div class="check-item">
+        <div class="check-icon ${c.pass ? 'check-pass' : 'check-fail'}">${c.pass ? '✓' : '✗'}</div>
+        <div>
+          <div class="check-text">${c.label}</div>
+          <div class="check-detail">${c.detail}</div>
+        </div>
+      </div>`
+    ).join('');
+  }
+
+  // Nav active on scroll
+  const sections = ['concept','calculator','checks','exam','formulas'];
+  window.addEventListener('scroll', () => {
+    let current = 'concept';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < 120) current = id;
+    });
+    document.querySelectorAll('nav a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  recalc();
+</script>
+</body>
+</html>
